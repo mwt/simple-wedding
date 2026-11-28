@@ -11,27 +11,38 @@ window.addEventListener("DOMContentLoaded", (event) => {
 
   const countdown = document.getElementById("countdown");
 
-  const countdownDate = new Date(
+  const weddingDate = new Date(
     countdown.getAttribute("data-countdown-date")
-  ).getTime();
+  );
+
+  // Define variables for each unit of time in miliseconds
+  const DAYS = 1000 * 60 * 60 * 24;
+  const HOURS = 1000 * 60 * 60;
+  const MINUTES = 1000 * 60;
+  const SECONDS = 1000;
 
   // Update the countdown every second
   const interval = setInterval(() => {
-    const now = new Date().getTime();
-    const distance = now - countdownDate;
+    const now = new Date();
 
-    // If the countdown is over, do nothing
-    if (distance < 0) {
-      clearInterval(interval);
-      return;
+    // Let anniversary date be the same day and month as the wedding date, but in the current year
+    // If the anniversary date has already passed this year, let it be the same day and month as the wedding date, but in the next year
+    const anniversaryDate = new Date(weddingDate);
+    anniversaryDate.setFullYear(now.getFullYear());
+    if (anniversaryDate < now) {
+      anniversaryDate.setFullYear(now.getFullYear() + 1);
     }
+
+    // Two timer distances, number of years since the wedding date (rounded up) and the number of milliseconds until the next anniversary date
+    const anniversaryNumber = anniversaryDate.getFullYear() - weddingDate.getFullYear();
+    const distance = anniversaryDate.getTime() - now.getTime();
 
     // Calculate the countdown values
     const countdownValues = {
-      days: Math.floor(distance / (1000 * 60 * 60 * 24)),
-      hours: Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
-      minutes: Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)),
-      seconds: Math.floor((distance % (1000 * 60)) / 1000),
+      days: Math.floor(distance / DAYS),
+      hours: Math.floor((distance % DAYS) / HOURS),
+      minutes: Math.floor((distance % HOURS) / MINUTES),
+      seconds: Math.floor((distance % MINUTES) / SECONDS),
     };
 
     // Update the countdown elements every second
@@ -39,7 +50,15 @@ window.addEventListener("DOMContentLoaded", (event) => {
       const unitElement = countdown.querySelector(
         `[data-countdown-unit="${key}"]`
       );
-      unitElement.innerHTML = String(value).padStart(2, "0");
+      if (unitElement) {
+        unitElement.innerHTML = String(value).padStart(2, "0");
+      }
+    }
+
+    // Update the anniversary number
+    const anniversaryNumberElement = document.getElementById("anniversary-number");
+    if (anniversaryNumberElement) {
+      anniversaryNumberElement.innerHTML = String(anniversaryNumber);
     }
   }, 1000);
 
