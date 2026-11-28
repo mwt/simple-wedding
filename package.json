@@ -41,22 +41,22 @@
         "url": "https://github.com/mwt/simple-wedding.git"
     },
     "dependencies": {
-        "bootstrap": "^5.3.7",
+        "bootstrap": "^5.3.9",
         "simple-lightbox": "^2.1.0"
     },
     "devDependencies": {
-        "autoprefixer": "^10.4.21",
-        "avif": "^0.5.3",
+        "autoprefixer": "^10.7.1",
+        "avif": "^0.6.0",
         "browser-sync": "^3.0.4",
-        "chokidar": "^4.0.3",
-        "concurrently": "^9.2.0",
-        "postcss": "^8.5.6",
-        "prettier": "^3.6.2",
-        "pug": "^3.0.3",
-        "purgecss": "^7.0.2",
-        "sass": "^1.90.0",
+        "chokidar": "^6.0.0",
+        "concurrently": "^10.0.7",
+        "postcss": "^8.5.34",
+        "prettier": "^3.10.1",
+        "pug": "^3.0.4",
+        "purgecss": "^9.1.0",
+        "sass": "^1.108.2",
         "shelljs": "^0.10.0",
         "uglify-js": "^3.19.3",
-        "upath": "^2.0.1"
+        "upath": "^3.0.8"
     }
 }
